@@ -31,6 +31,7 @@ import exports
 import ink
 import knowledge
 import paper
+import pdfpaper
 import recognition
 import recordings
 import references
@@ -203,6 +204,7 @@ def main():
         snapshots(bench, step)
         ink.check(bench, step)
         shapes.check(bench, step)
+        pdfpaper.check(bench, step)
         content.check(bench, step)
         recognition.check(bench, step)
         remedies.check(bench, step)

@@ -39,6 +39,7 @@ that every file in `lib/` is included, and that each makes exactly one global.
 | `References` | place references: from a page to a passage of a book (by its global id), by its words and its place, found again when the book's file changes; their `omabook://` links |
 | `Snapshot` | the notebook file: written from the store, read back, and its book format |
 | `Shelf` | a notebook as an item in the library, and what the view is shown |
+| `PdfPaper` | a PDF's pages as paper (Omabook's `pdf`, 0.6.0): added from a file or a book, and drawn for an export |
 | `Mentions` | what a page is about in the knowledge graph (`omabook.graph`): suggested, said by hand, tied to the notebook's book |
 | `PdfExport` | a notebook's pages drawn as a PDF: paper, ink as lines, text, pictures, references as links |
 | `MarkdownExport` | a notebook's pages' words as Markdown, pictures as files beside it |

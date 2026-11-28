@@ -35,6 +35,7 @@ omabook.include("lib/finder.js");    // Finder: a page's words, typed, written a
 omabook.include("lib/references.js"); // References: place references, from a page to a passage of a book
 omabook.include("lib/snapshot.js");  // Snapshot: the notebook file and its book format
 omabook.include("lib/shelf.js");     // Shelf: notebooks in the library, and the view's overview
+omabook.include("lib/pdfpaper.js");  // PdfPaper: a PDF's pages as the paper of a notebook's pages
 omabook.include("lib/mentions.js");  // Mentions: what the pages are about, in the knowledge graph
 omabook.include("lib/pdfexport.js"); // PdfExport: pages drawn as a PDF, ink as lines
 omabook.include("lib/markdownexport.js"); // MarkdownExport: pages' words as Markdown, pictures beside it
@@ -171,6 +172,15 @@ function referHere(pageId, place) {
     if (place || (reading && reading.generated !== omabook.plugin.id))
         References.make(pageId, place || {});
 }
+
+// A PDF's pages as paper (#10), with Omabook 0.6.0: whether this Omabook can
+// ({available}); whether a library book has a PDF to write on; and pages
+// added to a notebook, one for each of a PDF's: {book} (a library book's),
+// {file} (one under data/pdfs/), or none, to have the person pick a file. A
+// promise of {notebook, pages}, {pages: 0} when they picked none.
+function pdfPapers() { return {available: PdfPaper.available()}; }
+function pdfOfBook(bookId) { return PdfPaper.ofBook(bookId); }
+function addPdfPages(notebookId, source) { return PdfPaper.addTo(notebookId, source); }
 
 function page(id) { return Store.page(id); }
 
