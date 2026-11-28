@@ -6,6 +6,11 @@ Omabook it needs.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-11-28
+
+Needs Omabook 0.2.0; dictation, recorded speech written out and the model offer need Omabook 0.4.0, and a
+PDF's pages as paper need 0.6.0.
+
 ### Added
 
 - A PDF's pages as paper (#10): *Add a PDF's pages* (`D`) adds a page to the notebook for each page of a PDF

@@ -5,7 +5,7 @@ squared, dotted, blank, music staves or Cornell), written with a pen, typed, wit
 recordings, recognised (transcripts of what was said, the text of what was written) and linked to the
 knowledge graph of what you read.
 
-Version 1.0. The plan is [#1](https://github.com/jellespijker/omabook-notebooks/issues/1); its words
+Version 1.2. The plan is [#1](https://github.com/jellespijker/omabook-notebooks/issues/1); its words
 are in [GLOSSARY.md](GLOSSARY.md). It needs Omabook 0.2.0 (a full plugin view, an ink surface, audio,
 recognition, plugin data in the change log: Omabook's
 [ADR 0002](https://github.com/jellespijker/omabook/blob/main/docs/adr/0002-plugin-data-in-the-change-log.md),
