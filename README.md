@@ -9,7 +9,8 @@ Version 1.0. The plan is [#1](https://github.com/jellespijker/omabook-notebooks/
 are in [GLOSSARY.md](GLOSSARY.md). It needs Omabook 0.2.0 (a full plugin view, an ink surface, audio,
 recognition, plugin data in the change log: Omabook's
 [ADR 0002](https://github.com/jellespijker/omabook/blob/main/docs/adr/0002-plugin-data-in-the-change-log.md),
-a save dialog for plugins, `omabook://` links and the AI's whereabouts).
+a save dialog for plugins, `omabook://` links and the AI's whereabouts). A PDF's pages as paper need
+Omabook 0.6.0.
 
 ## What it does
 
@@ -18,6 +19,12 @@ a save dialog for plugins, `omabook://` links and the AI's whereabouts).
   notebooks and their pages; opening a notebook from the shelf opens it there too.
 - **Pages on paper.** Each page has one paper: lined (narrow, college or wide), squared (5 mm), dotted
   (5 mm), blank, music staves or Cornell, at A4, A5 or Letter. Pages are added, reordered and removed.
+- **A PDF's pages as paper.** *Add a PDF's pages* (`D`) puts a page in the notebook for each page of a PDF
+  you pick, such as lecture slides or a form, at the PDF page's size; beside a book with a PDF, *Pages of this
+  book's PDF* (`Shift+D`) does the same of that book. Write, type and put pictures on them as on any paper;
+  an export has the PDF page under your ink, drawn as a picture. At most 500 pages and 64 MB a PDF; its copy goes
+  to your other computers with the pages and goes with the last of them. It needs Omabook 0.6.0: an older one
+  says so on such a page and keeps what you write on it. A form's own fields aren't filled in: you write over them.
 - **Ink.** A page opens to write on (a click, or `Enter` and `Page Down`): a pen and a highlighter in a few
   colours and thicknesses, an eraser that takes out what it covers or whole strokes, undo and redo, and zoom.
   The pen's pressure makes the line wider, its other end erases, and a palm on the screen is ignored while
@@ -81,6 +88,7 @@ omabook plugin run notebooks notebooks
 omabook plugin run notebooks paper '[{"kind": "cornell", "size": "Letter"}]'   # what a paper draws, in mm
 omabook plugin run notebooks strokes '["<page id>"]'                           # a page's ink, {id: base64}
 omabook plugin run notebooks recognise '["<page id>", {}]'                     # its handwriting read to text
+omabook plugin run notebooks addPdfPages '["<notebook id>", {"book": 12}]'        # a book's PDF, to write on
 omabook plugin run notebooks setNotebookRecognition '["<notebook id>", {"hosted": true}]'
 omabook plugin run notebooks exportNotebook '["<notebook id>", {"format": "markdown"}]'
 omabook plugin run notebooks askNotebook '["<notebook id>", "What did I write about tides?"]'

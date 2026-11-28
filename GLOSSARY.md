@@ -21,6 +21,11 @@ _Avoid_: Memo, scrap, quick note
 What a page is printed with before anything is written on it: lines, squares, dots, staves or nothing.
 _Avoid_: Template, background, ruling
 
+**PDF page** (as paper):
+A page of a PDF a notebook's page is printed with, at its size, to be written and typed on; the PDF is kept
+with the notebook's pages.
+_Avoid_: Background, template, import
+
 **Ruling**:
 How far apart a lined paper's lines are: narrow (6.35 mm), college (7.1 mm) or wide (8.7 mm).
 _Avoid_: Spacing, line height

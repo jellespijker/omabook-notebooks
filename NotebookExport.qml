@@ -72,7 +72,7 @@ ColumnLayout {
         Layout.fillWidth: true
         visible: box.saved !== null && !box.saved.waiting
         text: !box.saved ? "" : !box.saved.saved ? "Not saved." : "Saved as " + box.saved.saved.name
-              + (box.saved.missed ? " (" + box.saved.missed + (box.saved.missed === 1 ? " picture" : " pictures") + " not shown)" : "")
+              + (box.saved.missed ? " (" + box.saved.missed + (box.saved.missed === 1 ? " picture or PDF page" : " pictures or PDF pages") + " not shown)" : "")
         wrapMode: Text.Wrap
     }
     Button {

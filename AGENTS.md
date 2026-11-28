@@ -20,6 +20,7 @@ JavaScript for Omabook's script engine (`main.js`, `lib/`), a QML view (`Noteboo
 `PageReferences.qml`, `BookReferences.qml`, `PageContent.qml`, `PageLayer.qml`, `ContentItem.qml`,
 `PictureImport.qml`, `RecognisedText.qml`, `PageRecordings.qml`, `InkMoments.qml`, `TranscriptPane.qml`,
 `PageShapes.qml`, `PageRuler.qml`,
+`PdfAdd.qml`, `PdfSheet.qml`,
 `PageAbout.qml`, `NotebookFind.qml`, `NotebookExport.qml`, `NotebookAsk.qml`, `PaperSheet.qml`, and
 `Dictate.qml` with `DictationMic.qml`, and `ModelRemedy.qml`), and Python
 tests.
@@ -44,7 +45,7 @@ Once per clone: `uvx pre-commit install`. Before handing work in: `bin/check`. N
 ## Testing
 
 ```bash
-python3 tests/run.py     # notebooks, pages, paper, ink, text blocks, pictures, recognised text, recordings, shapes and the ruler, search, the graph, place references, exports and asking; needs omabook on the PATH, or OMABOOK=/path/to/omabook
+python3 tests/run.py     # notebooks, pages, paper, ink, text blocks, pictures, recognised text, recordings, shapes and the ruler, PDF pages (with a stand-in before Omabook 0.6.0), search, the graph, place references, exports and asking; needs omabook on the PATH, or OMABOOK=/path/to/omabook
 ```
 
 Recognition is tested against a stand-in AI server on this computer (`tests/fakeserver.py`, as Omabook's

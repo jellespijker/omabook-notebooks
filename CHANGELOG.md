@@ -8,6 +8,11 @@ Omabook it needs.
 
 ### Added
 
+- A PDF's pages as paper (#10): *Add a PDF's pages* (`D`) adds a page to the notebook for each page of a PDF
+  you pick, and beside a book *Pages of this book's PDF* (`Shift+D`) for the book's own, to write on with
+  ink, text and pictures; an export draws the PDF page under them. Needs Omabook 0.6.0
+  (jellespijker/omabook#304); with an older one the button isn't there, and a page made on another computer
+  says so and keeps what is written on it. A Notebooks before this one shows such a page as blank paper.
 - Neat shapes (#10): with *Neat shapes* on (`O`, or its button in the page's column), a line, arrow,
   circle, ellipse, rectangle or triangle drawn roughly in one stroke is drawn neat once the pen lifts, in
   the stroke's colour and width. Writing, small loops and anything not close to a shape stay as written.

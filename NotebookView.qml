@@ -13,7 +13,8 @@ import Omabook
 // shows its ink, text blocks and pictures.
 // Over the list, words are found in every notebook (NotebookFind, #7).
 // Under a notebook's title it is exported (NotebookExport) and asked about
-// (NotebookAsk, #9).
+// (NotebookAsk, #9), and a PDF's pages are added to it to write on (PdfAdd,
+// #10: D, and Shift+D for the book being read).
 //
 // Beside a book (#8: Alt+N while reading, or the page's ⋯), the reader is
 // on one side and this on the other: over the list, every page that refers
@@ -142,6 +143,9 @@ FocusScope {
             event.accepted = true
         } else if (event.key === Qt.Key_N && !(event.modifiers & Qt.ControlModifier) && view.shown && !view.shown.loose) {
             view.ask("addPage", [view.shown.id, view.paperChosen()])
+            event.accepted = true
+        } else if (event.key === Qt.Key_D && !(event.modifiers & Qt.ControlModifier) && view.opened === "" && pdfAdd.notebook !== "") {
+            pdfAdd.request(!!(event.modifiers & Qt.ShiftModifier))
             event.accepted = true
         } else if (event.key === Qt.Key_Return && view.opened === "" && view.shown && view.shown.pages.length > 0) {
             // The keyboard's way to a page: the first, then Page Down.
@@ -278,6 +282,16 @@ FocusScope {
                     color: theme.colors.muted
                 }
 
+                PdfAdd {
+                    id: pdfAdd
+                    Layout.fillWidth: true
+                    visible: view.opened === "" && offered
+                    plugin: view.plugin
+                    notebook: view.shown && !view.shown.loose ? view.shown.id : ""
+                    beside: view.beside
+                    onAsked: (source) => view.ask("addPdfPages", [notebook, source])
+                }
+
                 NotebookExport {
                     Layout.fillWidth: true
                     visible: view.tool === "export"
@@ -386,7 +400,7 @@ FocusScope {
                                      onClicked: view.ask("movePage", [modelData.id, index - 1]) }
                             Action { text: "→"; visible: !view.shown.loose && index < view.shown.pages.length - 1
                                      onClicked: view.ask("movePage", [modelData.id, index + 1]) }
-                            Action { text: "Paper"; onClicked: view.ask("setPaper", [modelData.id, view.paperChosen()]) }
+                            Action { text: "Paper"; visible: !modelData.paper.pdf; onClicked: view.ask("setPaper", [modelData.id, view.paperChosen()]) }
                             Action { text: "Remove"; onClicked: view.ask("removePage", [modelData.id]) }
                             ComboBox {
                                 visible: view.overview.notebooks.length > 0
