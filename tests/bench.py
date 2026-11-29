@@ -49,6 +49,9 @@ class Bench:
         subprocess.run([OMABOOK, "libraries", "--use", self.library, "--create"], env=self.env, capture_output=True, check=True)
         # The plugin as it would be installed: everything but tests and data.
         shutil.copytree(ROOT, self.plugin, ignore=shutil.ignore_patterns(".git", "data", "tests", ".scratch", "__pycache__"))
+        # Omabook 0.8.0 holds a plugin put into the folder back until it is approved (jellespijker/omabook#316);
+        # an older one has nothing to approve and takes --yes for nothing.
+        self.omabook("plugin", "enable", NAME, "--folder", self.plugins, "--yes")
 
     def configure(self, **fields):
         """Changes the scratch config.json, as the settings would: `None` takes a field out."""
